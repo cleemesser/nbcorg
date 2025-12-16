@@ -14,7 +14,7 @@ setuptools.setup(
     long_description_content_type="text/markdown",
     url="https://github.com/ahrenberg/nbcorg",
     packages=setuptools.find_packages(),
-    package_data = {"nbcorg":["templates/*.tpl"]},
+    package_data = {"nbcorg":["templates/*.tpl", "templates/orgmode/*"]},
     install_requires = ["nbconvert","pandoc"],
     license = "BSD 3-Clause License",
     classifiers=[

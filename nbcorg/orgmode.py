@@ -3,7 +3,7 @@
 # Copyright (c) Lukas Ahrenberg
 # Distributed under the terms of the Modified BSD License
 
-from traitlets import default, Bool, Unicode, TraitError, validate, observe
+from traitlets import default, Bool, Unicode, TraitError, validate, observe, List
 from traitlets.config import Config
 from nbconvert.exporters import TemplateExporter
 import os.path
@@ -19,15 +19,18 @@ class OrgmodeExporter(TemplateExporter):
     @default('file_extension')
     def _file_extension_default(self):
         return '.org'
-    
+
+    @default('template_name')
+    def _template_name_default(self):
+        return 'orgmode'
+
     @default('template_file')
     def _template_file_default(self):
-        return 'base.tpl'
+        return 'index.org.j2'
 
-    @property
-    def template_path(self):
-        bp = super(OrgmodeExporter, self).template_path
-        return bp  + [os.path.join(os.path.dirname(__file__), "templates")]
+    @default('extra_template_basedirs')
+    def _extra_template_basedirs_default(self):
+        return [os.path.join(os.path.dirname(__file__), "templates")]
 
     @default('raw_mimetypes')
     def _raw_mimetypes_default(self):
